@@ -1,115 +1,84 @@
-# Crónicas del Cristal Verde — Guion de gameplay
+# CrystalGreen – Design and technical guide
 
-JRPG didáctico donde **aprender Neovim es la mecánica central**. Mundo: **Textoria**. Tú eres un **Vimante**.
+## 1. Recommended stack
 
----
+- **Engine:** LÖVE (Love2D) – 2D, lightweight, flexible.  
+- **Language:** Lua 5.1 / LuaJIT (as used by LÖVE).
 
-## Mundo y premisa
+### Libraries
 
-El mundo de **Textoria** está construido sobre antiguos pergaminos de código. La energía vital del reino, el **Flujo**, se mantiene gracias a un arte olvidado: **la Edición Modal**.
+| Purpose     | Library          |
+|------------|------------------|
+| OOP        | classic.lua or middleclass |
+| Collisions | bump.lua         |
+| Animation  | anim8            |
+| Camera     | hump.camera      |
+| States     | hump.gamestate   |
+| UI         | SUIT or simple custom |
+| Save       | serpent          |
 
-El **Emperador del Caos** ha corrompido los manuscritos sagrados. Tu misión: **restaurar el conocimiento de Neovim y devolver el orden al mundo**.
+Do not try to build everything from scratch at first; use these (or equivalents) where they fit.
 
-- **Protagonista:** Vimante Iniciado (nombre editable, ej. *Nvim hero*).
-- **Arma:** El Cursor.
-- **Recurso:** Concentración (se gasta con comandos complejos).
+## 2. SNES-style presentation
 
----
+- **Base resolution:** 256×224 (NTSC SNES) or 320×240. Scale in window.  
+- **Scaling:** `love.graphics.setDefaultFilter("nearest", "nearest")`.  
+- **Tiles:** 16×16 px or 8×8 px.  
+- **Palette:** Limit to 16–32 colours per tileset.  
+- **No smooth scaling** on pixel art.
 
-## Mecánica central
+## 3. Project structure
 
-Todo el gameplay se basa en **comandos reales de Neovim**:
+See README for the full tree. Important parts:
 
-| Contexto   | Uso en el juego        |
-| ---------- | ----------------------- |
-| Movimiento | Navegación (h, j, k, l) |
-| Combate    | Edición de texto (x, dw, dd) |
-| Magia      | Comandos avanzados      |
-| Jefes      | Retos combinados bajo presión |
+- **core/** – Game loop, state machine, camera.  
+- **map/** – Map grid, tiles, later TMX (STI).  
+- **entities/** – Player, NPCs.  
+- **battle/** – Battle logic, turn order.  
+- **ui/** – Menus.  
+- **data/** – items.lua, spells.lua, enemies.lua (data only).
 
----
+## 4. Map system (SNES-style)
 
-## ACTO I – La Aldea del Modo Normal
+- **Target:** Use Tiled (`.tmx`) and load with **Simple Tiled Implementation (STI)**.  
+- Example: `map = sti("assets/maps/forest.tmx")`.  
+- **Layers:** e.g. `ground`, `objects`, `collision`, `events`.
 
-**Cinemática:** *“Presiona Esc… y despierta.”*
+## 5. Movement (classic JRPG)
 
-**Maestro Modal:** *“El verdadero poder está en moverse sin escribir.”*
+- **Grid-based** movement.  
+- **4 directions**, constant speed.  
+- **Simple collision** (tile or bump).  
+- Example idea: `if input == "up" then player.y = player.y - tileSize end`.
 
-### Tutorial: Movimiento básico
+## 6. Turn-based combat (SNES-style)
 
-| Acción      | Comando Neovim |
-| ----------- | ----------------- |
-| Avanzar     | `l` (derecha)     |
-| Retroceder  | `h` (izquierda)   |
-| Subir       | `k` (arriba)      |
-| Bajar       | `j` (abajo)       |
-| Mirar rápido| `w`, `b` (saltos) |
+- **Flow:** Transition (fade/swirl) → Battle state.  
+- **Turns:** Player → Enemy (or speed-based later).  
+- **Menu:** Attack, Magic, Item, Run.  
+- **Data:** Keep stats in data (e.g. `enemies.lua`): name, hp, atk, def.
 
-🔓 **Habilidad:** *Paso Preciso* — Navegación sin flechas.
+## 7. Story – CrystalGreen
 
----
+- CrystalGreen is the crystal that keeps the world’s natural harmony.  
+- Something is corrupting it; forests are dying.  
+- Themes: nature vs corruption, ancient kingdom, humble hero, sacrifice.
 
-## ACTO II – Las Ruinas del Texto Corrupto
+## 8. Audio (SNES-style)
 
-**Enemigos:** Fragmentos de texto malformados (Líneas Corruptas).
+- **Formats:** .ogg or .wav.  
+- **Style:** Chiptune / SNES-like soundfonts.  
+- **Structure:** Simple channels, short loops.
 
-### Combate por turnos (edición real)
+## 9. Roadmap
 
-| Acción                    | Comando | Daño   |
-| ------------------------- | ------- | ------ |
-| Atacar (borrar carácter)  | `x`     | Bajo   |
-| Ataque fuerte (palabra)   | `dw`    | Medio  |
-| Ataque total (línea)      | `dd`    | Alto   |
-| Huir                      | `Esc`   | —      |
+1. **Phase 1 – Tech base:** Window, player on map, collisions, camera.  
+2. **Phase 2 – JRPG core:** TMX maps, NPCs, full turn-based battle.  
+3. **Phase 3 – Content:** Story, magic, items, bosses.
 
-*“Cada golpe es exacto. No hay movimientos inútiles.”*
+## 10. Next steps
 
-🔓 **Habilidad:** *Corte de Precisión* — Operadores (d, c, y).
-
----
-
-## ACTO III – Santuario del Modo Insertar
-
-*“Para crear, debes entrar al flujo.”*
-
-| Acción            | Comando     |
-| ----------------- | ----------- |
-| Entrar al flujo   | `i`, `a`, `o` |
-| Salir con control | `Esc`       |
-
-✨ *Invocación de Texto* — Insertar como herramienta puntual.
-
----
-
-## ACTO IV – La Biblioteca de los Sabios
-
-Sin combates; desafíos de eficiencia.
-
-| Reto                 | Comando    |
-| -------------------- | ---------- |
-| Buscar conocimiento  | `/texto`   |
-| Repetir acción       | `.`        |
-| Copiar pergamino     | `yy`       |
-| Pegar sabiduría      | `p`        |
-
-*“La repetición es maestría.”*
-
----
-
-## ACTO V – Jefe: El Emperador del Caos
-
-- Saltar entre bloques → `{` `}`
-- Reemplazar corrupción → `:%s/viejo/nuevo/g`
-- Ejecutar rituales → `:wq`  
-Todo bajo límite de tiempo.
-
-**Victoria:** *“No escribes más rápido. Piensas mejor.”*  
-**Has dominado los fundamentos de Neovim.**
-
----
-
-## Contenido post-juego (futuro)
-
-- Plugins como artefactos (Telescope, LSP, Treesitter).
-- Macros como invocaciones antiguas.
-- Buffs por usar vim motions sin errores.
+- Put the **player on a tile map**.  
+- Add **movement and simple animation**.  
+- Add **collisions**.  
+- Optionally: full combat loop, first map in Tiled, pixel-art style guide.
