@@ -1,0 +1,15 @@
+# LÖVE
+*.love
+
+# Lua
+*.luac
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
+*.swo
+*~
