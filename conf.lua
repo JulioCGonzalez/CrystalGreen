@@ -1,6 +1,7 @@
 --[[
-  Crónicas del Cristal Verde
-  Configuración de LÖVE
+  CrystalGreen - SNES-style JRPG
+  Configuration (LÖVE 11.x)
+  Base resolution: 256×224 (NTSC SNES) or 320×240; scale with nearest filter.
 ]]
 
 function love.conf(t)
@@ -8,14 +9,11 @@ function love.conf(t)
   t.version = "11.4"
   t.console = false
 
-  t.window.title = "Crónicas del Cristal Verde"
-  t.window.width = 640
-  t.window.height = 576
+  t.window.title = "CrystalGreen"
+  t.window.width = 512
+  t.window.height = 448
   t.window.resizable = true
-  t.window.minwidth = 320
-  t.window.minheight = 288
+  t.window.minwidth = 256
+  t.window.minheight = 224
   t.window.vsync = 1
-
-  -- Resolución lógica (estilo SNES/FF)
-  t.window.highdpi = false
 end

@@ -1,52 +1,81 @@
-# Crónicas del Cristal Verde
+# CrystalGreen
 
-JRPG didáctico donde **aprender Neovim es la mecánica central**. El mundo de **Textoria** está construido sobre pergaminos de código; tú eres un **Vimante** que restaura la Edición Modal frente al Emperador del Caos.
+A 2D SNES-style JRPG built with **Lua** and **LÖVE (Love2D)**. The crystal that keeps the world’s natural harmony is being corrupted—and the forests are dying.
 
-Desarrollado con **LÖVE (Love2D)** y **Lua**.
+- **Engine:** LÖVE 11.x  
+- **Language:** Lua 5.1 / LuaJIT  
+- **Style:** 256×224 (NTSC SNES), 16×16 tiles, nearest-neighbour scaling  
 
-## Requisitos
+## Recommended stack (optional)
 
-- [LÖVE 11.x](https://love2d.org/) (Love2D)
+| Purpose    | Library        |
+|-----------|----------------|
+| OOP       | classic.lua / middleclass |
+| Collision | bump.lua       |
+| Animation | anim8          |
+| Camera    | hump.camera    |
+| States    | hump.gamestate |
+| UI        | SUIT or custom |
+| Save      | serpent        |
 
-## Cómo ejecutar
+The project runs with minimal built-in implementations. You can replace them with the libraries above when you add them under `lib/`.
 
-```bash
-love .
-# o:
-love /ruta/a/CrystalGreen
-```
-
-## Controles (comandos Neovim)
-
-| Contexto | Teclas |
-| -------- | ------ |
-| **Mundo** | `h` `j` `k` `l` — mover (izq, abajo, arriba, der) |
-| **Combate** | `x` = atacar (carácter), `dw` = fuerte (palabra), `dd` = línea; `Esc` = huir |
-| **Salir** | `Esc` (en el mundo) |
-
-## Estructura del proyecto
+## Project structure
 
 ```
 CrystalGreen/
-├── main.lua           # Entrada, máquina de estados
-├── conf.lua           # Configuración LÖVE
-├── docs/
-│   └── DESIGN.md      # Guion completo (actos I–V, comandos, narrativa)
+├── main.lua
+├── conf.lua
+├── assets/
+│   ├── gfx/
+│   ├── sfx/
+│   └── music/
 ├── src/
-│   ├── constants.lua
-│   ├── states/        # Boot, World, Battle
-│   ├── entities/      # Player, Enemy (Líneas Corruptas, etc.)
-│   ├── world/         # Map
-│   └── combat/        # Battle (x, dw, dd, Esc)
-└── README.md
+│   ├── core/
+│   │   ├── game.lua
+│   │   ├── state.lua
+│   │   └── camera.lua
+│   ├── map/
+│   │   ├── map.lua
+│   │   └── tiles.lua
+│   ├── entities/
+│   │   ├── player.lua
+│   │   └── npc.lua
+│   ├── battle/
+│   │   ├── battle.lua
+│   │   └── turn.lua
+│   ├── states/
+│   │   ├── map_state.lua
+│   │   └── battle_state.lua
+│   ├── ui/
+│   │   └── menu.lua
+│   └── data/
+│       ├── items.lua
+│       ├── spells.lua
+│       └── enemies.lua
+└── docs/
 ```
 
-## Contenido actual
+## How to run
 
-- **Acto I:** Movimiento con `h` `j` `k` `l` en el mapa de Textoria.
-- **Acto II:** Combate contra Líneas Corruptas usando `x`, `dw`, `dd` y huida con `Esc`.
-- Enemigos: Línea corrupta, Palabra malformada, Párrafo caótico, Manuscrito del Caos.
+Install [LÖVE 11.x](https://love2d.org/), then:
 
-El guion completo (Santuario Modo Insertar, Biblioteca, Jefe final) está en [docs/DESIGN.md](docs/DESIGN.md).
+```bash
+love .
+```
 
-*"No escribes más rápido. Piensas mejor."*
+From the project root. Controls: **Arrow keys** or **WASD** to move on the map, **Esc** to quit.
+
+## Roadmap
+
+- **Phase 1 – Tech base:** Window, player on map, collisions, camera  
+- **Phase 2 – JRPG core:** TMX maps (STI), NPCs, full turn-based battle  
+- **Phase 3 – Content:** Story, magic, items, bosses  
+
+## Story (optional)
+
+*CrystalGreen* is the crystal that sustains the world’s balance. Something is corrupting it, and the forests are dying. Classic themes: nature vs corruption, ancient kingdom, humble hero, final sacrifice.
+
+## License
+
+See [LICENSE](LICENSE).

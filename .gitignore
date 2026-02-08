@@ -1,6 +1,9 @@
 # LÖVE
 *.love
 
+# Optional libs (add classic, bump, anim8, hump, STI, etc.)
+lib/
+
 # Lua
 *.luac
 
